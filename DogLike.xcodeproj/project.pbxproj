@@ -6,15 +6,34 @@
 	objectVersion = 70;
 	objects = {
 
+/* Begin PBXContainerItemProxy section */
+		CACCA37C2DA3E9F900B456A6 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = CE75F2992C8B1556001AD0A3 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = CE75F2A02C8B1556001AD0A3;
+			remoteInfo = DogLike;
+		};
+/* End PBXContainerItemProxy section */
+
 /* Begin PBXFileReference section */
+		CACCA3782DA3E9F900B456A6 /* DogLikeTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = DogLikeTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		CE75F2A12C8B1556001AD0A3 /* DogLike.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = DogLike.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		12A929672D96ADD9000BB331 /* DogLike */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = DogLike; sourceTree = "<group>"; };
+		CACCA3792DA3E9F900B456A6 /* DogLikeTests */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = DogLikeTests; sourceTree = "<group>"; };
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
+		CACCA3752DA3E9F900B456A6 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		CE75F29E2C8B1556001AD0A3 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
@@ -29,6 +48,7 @@
 			isa = PBXGroup;
 			children = (
 				12A929672D96ADD9000BB331 /* DogLike */,
+				CACCA3792DA3E9F900B456A6 /* DogLikeTests */,
 				CE75F2A22C8B1556001AD0A3 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -37,6 +57,7 @@
 			isa = PBXGroup;
 			children = (
 				CE75F2A12C8B1556001AD0A3 /* DogLike.app */,
+				CACCA3782DA3E9F900B456A6 /* DogLikeTests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -44,6 +65,29 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
+		CACCA3772DA3E9F900B456A6 /* DogLikeTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = CACCA3802DA3E9F900B456A6 /* Build configuration list for PBXNativeTarget "DogLikeTests" */;
+			buildPhases = (
+				CACCA3742DA3E9F900B456A6 /* Sources */,
+				CACCA3752DA3E9F900B456A6 /* Frameworks */,
+				CACCA3762DA3E9F900B456A6 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				CACCA37D2DA3E9F900B456A6 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				CACCA3792DA3E9F900B456A6 /* DogLikeTests */,
+			);
+			name = DogLikeTests;
+			packageProductDependencies = (
+			);
+			productName = DogLikeTests;
+			productReference = CACCA3782DA3E9F900B456A6 /* DogLikeTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
 		CE75F2A02C8B1556001AD0A3 /* DogLike */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = CE75F2AF2C8B1557001AD0A3 /* Build configuration list for PBXNativeTarget "DogLike" */;
@@ -71,9 +115,13 @@
 			isa = PBXProject;
 			attributes = {
 				BuildIndependentTargetsInParallel = 1;
-				LastSwiftUpdateCheck = 1540;
+				LastSwiftUpdateCheck = 1620;
 				LastUpgradeCheck = 1540;
 				TargetAttributes = {
+					CACCA3772DA3E9F900B456A6 = {
+						CreatedOnToolsVersion = 16.2;
+						TestTargetID = CE75F2A02C8B1556001AD0A3;
+					};
 					CE75F2A02C8B1556001AD0A3 = {
 						CreatedOnToolsVersion = 15.4;
 					};
@@ -93,11 +141,19 @@
 			projectRoot = "";
 			targets = (
 				CE75F2A02C8B1556001AD0A3 /* DogLike */,
+				CACCA3772DA3E9F900B456A6 /* DogLikeTests */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
+		CACCA3762DA3E9F900B456A6 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		CE75F29F2C8B1556001AD0A3 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -108,6 +164,13 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
+		CACCA3742DA3E9F900B456A6 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		CE75F29D2C8B1556001AD0A3 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -117,7 +180,51 @@
 		};
 /* End PBXSourcesBuildPhase section */
 
+/* Begin PBXTargetDependency section */
+		CACCA37D2DA3E9F900B456A6 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = CE75F2A02C8B1556001AD0A3 /* DogLike */;
+			targetProxy = CACCA37C2DA3E9F900B456A6 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
 /* Begin XCBuildConfiguration section */
+		CACCA37E2DA3E9F900B456A6 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.2;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "de.syntax-institut.DogLikeTests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/DogLike.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/DogLike";
+			};
+			name = Debug;
+		};
+		CACCA37F2DA3E9F900B456A6 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.2;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "de.syntax-institut.DogLikeTests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/DogLike.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/DogLike";
+			};
+			name = Release;
+		};
 		CE75F2AD2C8B1557001AD0A3 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -296,6 +403,15 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
+		CACCA3802DA3E9F900B456A6 /* Build configuration list for PBXNativeTarget "DogLikeTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				CACCA37E2DA3E9F900B456A6 /* Debug */,
+				CACCA37F2DA3E9F900B456A6 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
 		CE75F29C2C8B1556001AD0A3 /* Build configuration list for PBXProject "DogLike" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
