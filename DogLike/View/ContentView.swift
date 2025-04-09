@@ -68,10 +68,10 @@ struct ContentView: View {
                             viewModel.likeAction()
                             withAnimation {
                                 likeAnimation.toggle()
-                                imageScale = 0.01
+                                
                             } completion: {
                                 likeAnimation.toggle()
-                                imageScale = 1.0
+                                
                             }
                         }) {
                             Image(systemName: "hand.thumbsup")
@@ -121,18 +121,21 @@ struct ContentView: View {
             }
         }
         .onAppear {
-            if let initialURL = viewModel.dogImageURL {
-                currentDogImageURL = initialURL
-            } else {}
-            viewModel.fetchRandomDogImage()
+            if currentDogImageURL == nil { // Stelle sicher, dass wir nur laden, wenn noch keine URL gesetzt ist
+                viewModel.fetchRandomDogImage()
+            }
         }
-        .onChange(of: viewModel.dogImageURL) { _,newURL in
-            withAnimation {
-                imageScale = 0.01
-            } completion: {
-                currentDogImageURL = newURL
-                withAnimation(.spring(response: 0.6, dampingFraction: 0.7)) {
-                    imageScale = 1.0
+        .onChange(of: viewModel.dogImageURL) { _, newURL in
+            if currentDogImageURL == nil && newURL != nil {
+                currentDogImageURL = newURL // Setze die erste URL, wenn sie geladen wurde
+            } else if let newURL = newURL {
+                withAnimation {
+                    imageScale = 0.01
+                } completion: {
+                    currentDogImageURL = newURL
+                    withAnimation(.spring(response: 0.6, dampingFraction: 0.7)) {
+                        imageScale = 1.0
+                    }
                 }
             }
         }
