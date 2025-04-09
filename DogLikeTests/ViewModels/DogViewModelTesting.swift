@@ -23,7 +23,6 @@ struct DogViewModelTesting {
         let expectedBreed = "labrador"
         let actualBreed = dogViewModel.extractBreedName(from: urlString)
         #expect(actualBreed == expectedBreed)
-        
     }
     @Test func testExtractBreedName() {
         let urlString = "https://images.dog.ceo/n02113023_2330.jpg"
