@@ -7,8 +7,11 @@ struct ContentView: View {
     @State private var dislikeAnimation = false
     @State private var breedNameAnimation = false
     @State private var pictureAnimation = false
-    @State private var imageScale: CGFloat = 0.01
+    @State private var imageScale: CGFloat = 1.0
     @State private var currentDogImageURL: URL?
+    @State private var printImageURL = false
+    @State private var zoom: CGFloat = 1.0
+    @State private var translation: CGSize = .zero
     var body: some View {
         NavigationStack {
             ZStack {
@@ -34,6 +37,56 @@ struct ContentView: View {
                                 .frame(maxWidth: .infinity, maxHeight: 400)
                                 .cornerRadius(20)
                                 .shadow(radius: 10)
+                                .scaleEffect(zoom)
+                                .offset(translation)
+                                .gesture(
+                                    DragGesture()
+                                        .onChanged { gesture in
+                                            self.translation = gesture.translation
+                                            
+                                        }
+                                        .onEnded { value in
+                                            if value.translation.width > 100 {
+                                                withAnimation {
+                                                    likeAnimation.toggle()
+                                                } completion: {
+                                                    likeAnimation.toggle()
+                                                    viewModel.likeAction()
+                                                }
+                                            } else if value.translation.width < -100 {
+                                                withAnimation {
+                                                    dislikeAnimation.toggle()
+                                                } completion: {
+                                                    dislikeAnimation.toggle()
+                                                    viewModel.dislikeAction()
+                                                }
+                                            }
+                                            self.translation = .zero
+                                        }
+                                )
+                                .gesture(
+                                    MagnifyGesture()
+                                        .onChanged { gesture in
+                                            self.zoom = gesture.magnification
+                                        }
+                                        .onEnded { _ in
+                                            withAnimation(.linear) {
+                                                self.zoom = 1.0
+                                            }
+                                        }
+                                )
+                                .onLongPressGesture(minimumDuration: 1.5) {
+                                    withAnimation(.linear) {
+                                        likeAnimation.toggle()
+                                    } completion: {
+                                        likeAnimation.toggle()
+                                        viewModel.likeAction()
+                                    }
+                                }
+                                .onTapGesture {
+                                    printImageURL.toggle()
+                                    print(dogImageURL)
+                                }
                                 .scaleEffect(imageScale)
                                 .onAppear {
                                     withAnimation(.spring(response: 0.6, dampingFraction: 0.7)) {
@@ -51,11 +104,11 @@ struct ContentView: View {
                     Spacer()
                     HStack {
                         Button(action: {
-                            viewModel.dislikeAction()
                             withAnimation {
                                 dislikeAnimation.toggle()
                             } completion: {
                                 dislikeAnimation.toggle()
+                                viewModel.dislikeAction()
                             }
                         }) {
                             Image(systemName: "hand.thumbsdown")
@@ -65,13 +118,12 @@ struct ContentView: View {
                         }
                         .padding()
                         Button(action: {
-                            viewModel.likeAction()
                             withAnimation {
                                 likeAnimation.toggle()
                                 
                             } completion: {
                                 likeAnimation.toggle()
-                                
+                                viewModel.likeAction()
                             }
                         }) {
                             Image(systemName: "hand.thumbsup")
@@ -112,11 +164,11 @@ struct ContentView: View {
                     .animation(.easeInOut(duration: 0.2), value: dislikeAnimation)
                 }
             }
-        }
-        .toolbar {
-            if !self.notificationViewModel.notificationsAllowed {
-                Button("Benachrichtigung erlauben", systemImage: "bell.fill") {
-                    self.notificationViewModel.requestNotificationAuth()
+            .toolbar {
+                if !self.notificationViewModel.notificationsAllowed {
+                    Button("Benachrichtigung erlauben", systemImage: "bell.fill") {
+                        self.notificationViewModel.requestNotificationAuth()
+                    }
                 }
             }
         }
